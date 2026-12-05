@@ -9,8 +9,8 @@ main{position:relative;display:grid;place-items:center;background:#d3ded2}#view{
 .export-panel label{display:grid;gap:4px;font-weight:600}.export-panel select,.export-panel input{font:inherit;color:inherit;background:white;border:1px solid #bacbb6;border-radius:7px;padding:6px;margin:0;width:100%}
 .export-panel fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}.dimensions{display:flex;gap:10px}.dimensions label{min-width:0;flex:1}
 .export-panel p{font-size:12px;line-height:1.6;margin:8px 0}#size-info{color:#516659}#encode{background:#466b53;color:white}.export-panel a{color:#315e49}.export-panel button:disabled{opacity:.55}#result:empty{display:none}
-</style></head><body><main><div id="view"></div><header><h1>花间留影</h1><p>一二和布布的春日散步</p></header>
-<aside class="export-tools"><button id="settings" type="button" aria-expanded="false" aria-controls="export-panel">画幅与导出</button>
+.share-actions{display:flex;gap:6px;align-items:center}.share-actions a,.video-links a{color:#294c41}.share-actions a{border:1px solid #bdcab5;background:#fffdf3f5;border-radius:16px;padding:5px 11px;text-decoration:none}.video-links a{display:inline-block;margin:8px}.error{z-index:3}@media(max-width:460px){.share-actions{flex-direction:column;align-items:flex-end}}</style></head><body><main><div id="view"></div><header><h1>花间留影</h1><p>一二和布布的春日散步</p></header>
+<aside class="export-tools"><div class="share-actions"><a href="renders/park-story-720p.mp4" download="花间留影-720p.mp4">下载视频</a><button id="settings" type="button" aria-expanded="false" aria-controls="export-panel">画幅与导出</button></div>
 <section class="export-panel" id="export-panel" aria-label="视频导出设置" hidden>
 <fieldset id="options"><label>画幅与分辨率<select id="format">
 <option value="window">跟随窗口</option><option value="1280x720">横屏 16∶9 · 1280 × 720</option><option value="1920x1080">横屏 16∶9 · 1920 × 1080</option><option value="720x1280">竖屏 9∶16 · 720 × 1280</option><option value="1080x1920">竖屏 9∶16 · 1080 × 1920</option><option value="1080x1080">方形 1∶1 · 1080 × 1080</option><option value="custom">自定义尺寸</option></select></label>
@@ -20,4 +20,4 @@ main{position:relative;display:grid;place-items:center;background:#d3ded2}#view{
 <p id="result" role="status"></p><a id="download" hidden>保存 MP4 文件</a>
 </section></aside>
 <section class="player" aria-label="动画播放"><div class="row"><button id="play">暂停</button><span id="label">沿小径散步</span><span id="time"></span></div><input aria-label="动画进度（秒）" id="seek" type="range" min="0" max="40" step=".05" value="0"><nav><span>拖动环视 · 滚轮或双指缩放</span><div><button id="restart">从头播放</button><button id="reset">恢复跟拍</button></div></nav></section>
-<p class="error" hidden>当前浏览器无法启动 WebGL 2，请使用支持硬件加速的浏览器打开。</p></main><script>/* APP */</script></body></html>
+<p class="error" hidden>此浏览器无法显示三维场景，你可以观看或下载完整动画。<br><span class="video-links"><a href="renders/park-story-720p.mp4">播放视频</a><a href="renders/park-story-720p.mp4" download="花间留影-720p.mp4">下载 MP4</a></span></p></main><script>/* APP */</script></body></html>
