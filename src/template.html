@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f4"><title>一二布布的小世界 · 三维场景相册</title><link rel="icon" href="data:,"><style>/* STYLE */</style></head>
+<body>
+<header class="top"><div class="top-inner">
+ <div class="brand"><svg class="brandmark" width="61" height="48" viewBox="0 0 70 50" aria-hidden="true"><g stroke="#54392e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(8 49 28)"><circle cx="38" cy="14" r="5.1" fill="#dfa785"/><circle cx="60" cy="14" r="5.1" fill="#dfa785"/><circle cx="38" cy="14" r="2" fill="#54392e"/><circle cx="60" cy="14" r="2" fill="#54392e"/><path d="M32 28c0-11 6-17 17-17s17 7 17 18c2 8-3 11-16 11-12 0-20-3-18-12z" fill="#dda887"/></g><g transform="rotate(-8 25 24)"><circle cx="11.5" cy="10" r="5.4" fill="#54392e"/><circle cx="34.5" cy="10" r="5.4" fill="#54392e"/><path d="M5 26C5 13 12 7 24 7s19 8 19 21c1 8-6 12-19 12S3 36 5 26z" fill="#fffcf6"/></g></g><g fill="#53372d"><circle cx="15" cy="26" r="1.8"/><circle cx="29" cy="24" r="1.8"/><circle cx="46" cy="27" r="1.7"/><circle cx="58" cy="28" r="1.7"/></g><g fill="none" stroke="#54392e" stroke-width="1.7" stroke-linecap="round"><path d="M19.8 26.1q.8 2.7 2.1.2 1.8 1.6 2.4-.6M49.5 28q.6 2 2.1.3 1.3 1.8 2.3.3"/></g><g fill="#f6b7ae"><ellipse cx="10" cy="30" rx="3" ry="2.4"/><ellipse cx="35" cy="27.2" rx="3" ry="2.4"/></g><g fill="#f5c37e"><circle cx="44" cy="30.5" r="2.3"/><circle cx="62" cy="32" r="2.3"/></g></svg>
+ <div><h1>一二布布的小世界</h1><small>YIER &amp; BUBU</small></div></div>
+ <div class="top-actions"><a href="plush.html">角色模型</a><button id="save" class="save"><i data-icon="camera"></i><span>保存照片</span></button></div>
+</div></header>
+<main>
+ <section id="stage" aria-label="三维场景">
+  <div id="surface"></div>
+  <div class="caption"><div class="scene-no"><span></span> SCENE <b id="ordinal">01 / 17</b></div><h2 id="title">春日散步</h2></div>
+  <button class="reference" id="reference"><i data-icon="images"></i><span>原图对照</span></button>
+  <div id="viewerError" hidden></div>
+  <div class="stage-bottom">
+   <span class="gesture"><i data-icon="orbit"></i><span id="gestures">拖动旋转<span class="sep">·</span>滚轮缩放</span></span>
+   <div class="tools"><button id="spin" aria-pressed="false" title="自动旋转" aria-label="自动旋转"><i data-icon="spin"></i></button><span class="line"></span><button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button><button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button><span class="line"></span><button id="reset" title="恢复初始视角" aria-label="恢复初始视角"><i data-icon="reset"></i></button></div>
+  </div>
+ </section>
+ <section class="album" aria-labelledby="album-title"><div class="album-head"><h2 id="album-title"><i data-icon="album"></i>场景相册</h2><div class="browse"><span id="range"></span><button id="prev" title="向前浏览" aria-label="向前浏览"><i data-icon="left"></i></button><button id="next" title="向后浏览" aria-label="向后浏览"><i data-icon="right"></i></button></div></div><div id="cards" aria-label="选择场景"></div></section>
+</main>
+<dialog id="refs"><div class="dialog-head"><div><small>REFERENCE</small><h2 id="refTitle">原图对照</h2></div><button id="closeRef" aria-label="关闭原图对照"><i data-icon="close"></i></button></div><div id="refView"></div><div id="refNav"></div></dialog>
+<div id="notice" role="status"></div>
+<script>/* APP */</script></body></html>
