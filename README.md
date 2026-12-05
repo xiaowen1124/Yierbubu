@@ -2,7 +2,7 @@
 
 [打开《花间留影》互动演示](https://xiaowen1124.github.io/Yierbubu/demo-story.html) · [播放 1080p 高清视频](https://xiaowen1124.github.io/Yierbubu/renders/park-story-1080p.mp4) · [播放 720p 视频](https://xiaowen1124.github.io/Yierbubu/renders/park-story-720p.mp4) · [下载完整项目 ZIP](https://github.com/xiaowen1124/Yierbubu/archive/refs/heads/main.zip)
 
-下载项目后，直接用浏览器打开 `demo-story.html` 即可观看《花间留影》。两只熊沿公园小径散步、停下拍照，再继续向前。动画全长 40 秒，支持拖动环视和滚轮缩放。
+下载项目后，直接用浏览器打开 `demo-story.html` 即可观看《花间留影》。两只熊沿公园小径散步、停下拍照，再继续向前。动画全长 40 秒，支持拖动环视和滚轮缩放。点击 **开启音乐** 可听到随场景循环的原创配乐。720p 和 1080p 下载均含配乐，自定义导出时可取消勾选 **导出时加入配乐**。
 
 | 页面 | 内容 |
 | --- | --- |

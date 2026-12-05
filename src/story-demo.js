@@ -1,3 +1,4 @@
+import {loadScore} from './story-music.js';
 import {encodeStory} from './mp4-export.js';
 import {T} from './geometry.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -49,11 +50,27 @@ if(renderer){
   seek.value=String(t);get('time').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:40';
   follow();dirty=true;
  }
- function setPlaying(value){playing=value;play.textContent=value?'暂停':'播放';last=null}
+ const score=get('score'),music=get('music');
+ let musicEnabled=false;
+ function showMusic(enabled){
+  musicEnabled=enabled;
+  music.setAttribute('aria-pressed',String(enabled));
+  music.textContent=enabled?'关闭音乐':'开启音乐';
+ }
+ function syncMusic(){
+  if(!musicEnabled||!playing||document.hidden){score.pause();return}
+  if(!score.src)loadScore(score);
+  score.currentTime=t%duration;
+  score.play().catch(error=>{
+   if(error.name!=='AbortError'){showMusic(false);music.title='音乐未能播放，点击重试'}
+  });
+ }
+ music.onclick=()=>{showMusic(!musicEnabled);syncMusic()};
+ function setPlaying(value){playing=value;play.textContent=value?'暂停':'播放';last=null;syncMusic()}
  controls.addEventListener('start',()=>{directed=false});
  controls.addEventListener('change',()=>{dirty=true});
  play.onclick=()=>setPlaying(!playing);
- seek.oninput=()=>{t=Number(seek.value);last=null;lastShadow=-Infinity;pose()};
+ seek.oninput=()=>{t=Number(seek.value);last=null;lastShadow=-Infinity;syncMusic();pose()};
  get('restart').onclick=()=>{t=0;lastShadow=-Infinity;directed=true;setPlaying(true);pose()};
  get('reset').onclick=()=>{directed=true;follow();dirty=true};
  const stage=document.querySelector('main'),format=get('format'),options=get('options');
@@ -132,7 +149,7 @@ if(renderer){
   let percent=-1;
   try{
    renderer.setPixelRatio(1);renderer.setSize(width,height,false);projection(width,height);
-   const blob=await encodeStory({canvas,width,height,fps,seconds:duration,signal:job.signal,
+   const blob=await encodeStory({canvas,width,height,fps,seconds:duration,signal:job.signal,includeMusic:get('include-music').checked,
     render(time){
      t=time;story.update(t);weather(t);follow();
      renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);
@@ -156,10 +173,10 @@ if(renderer){
   }
  };
  setPlaying(playing);resize();new ResizeObserver(resize).observe(stage);
- document.addEventListener('visibilitychange',()=>{last=null});
+ document.addEventListener('visibilitychange',()=>{last=null;syncMusic()});
  renderer.setAnimationLoop(now=>{
   if(document.hidden||job)return;
-  if(playing){const dt=last===null?0:(now-last)/1000;t=(t+dt)%duration;pose()}
+  if(playing){const dt=last===null?0:(now-last)/1000;t=musicEnabled&&!score.paused&&score.readyState>=2?score.currentTime%duration:(t+dt)%duration;pose()}
   last=now;
   if(!dirty)return;
   if(now-lastShadow>=100){renderer.shadowMap.needsUpdate=true;lastShadow=now}

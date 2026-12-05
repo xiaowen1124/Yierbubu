@@ -26,6 +26,6 @@ const orbitTemplate=await readFile('src/orbit-demo.html','utf8');
 await writeFile('demo-360.html',orbitTemplate.replace('/* APP */',()=>orbit.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')));
 
 await copyFile('node_modules/mp4-muxer/LICENSE','assets/MP4-MUXER-LICENSE.txt');
-const story=await build({entryPoints:['src/story-demo.js'],bundle:true,write:false,minify:true,format:'iife',target:'es2022',legalComments:'inline'});
+const story=await build({entryPoints:['src/story-demo.js'],loader:{'.aac':'binary'},bundle:true,write:false,minify:true,format:'iife',target:'es2022',legalComments:'inline'});
 const storyTemplate=await readFile('src/story-demo.html','utf8');
 await writeFile('demo-story.html',storyTemplate.replace('/* APP */',()=>story.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')));
