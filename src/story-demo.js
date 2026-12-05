@@ -59,6 +59,34 @@ if(renderer){
  const stage=document.querySelector('main'),format=get('format'),options=get('options');
  const result=get('result'),download=get('download');
  let job=null,downloadUrl=null;
+ const fullscreen=get('fullscreen');
+ const nativeStage=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ function setViewingMode(active){
+  stage.classList.toggle('scene-only',active);
+  fullscreen.textContent=active?'退出全屏':'全屏观看';
+  fullscreen.setAttribute('aria-pressed',String(active));
+  resize();
+ }
+ function syncFullscreen(){setViewingMode(nativeStage()===stage)}
+ document.addEventListener('fullscreenchange',syncFullscreen);
+ document.addEventListener('webkitfullscreenchange',syncFullscreen);
+ fullscreen.onclick=async()=>{
+  if(stage.classList.contains('scene-only')){
+   if(nativeStage()===stage){
+    const exit=document.exitFullscreen||document.webkitExitFullscreen;
+    await exit.call(document);
+   }else setViewingMode(false);
+   return;
+  }
+  const enter=stage.requestFullscreen||stage.webkitRequestFullscreen;
+  if(enter){
+   try{await enter.call(stage);return}catch{/* Use the full viewport when the host blocks native fullscreen. */}
+  }
+  setViewingMode(true);
+ };
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!nativeStage()&&stage.classList.contains('scene-only'))setViewingMode(false);
+ });
  function projection(w,h){
   camera.aspect=w/h;
   camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.max(Math.tan(T.MathUtils.degToRad(19)),.335/camera.aspect)));
@@ -77,10 +105,11 @@ if(renderer){
   get('dimensions').hidden=format.value!=='custom';
   get('encode').disabled=!valid;
   get('size-info').textContent=valid?w+' × '+h+' 像素 · 完整 40 秒 · 仅导出场景画面':'宽高须为 128 至 3840 的偶数，总像素最多为 3840 × 2160。';
-  if(!valid && format.value!=='window')return;
+  const fillStage=format.value==='window'||stage.classList.contains('scene-only');
+  if(!valid&&!fillStage)return;
   const scale=Math.min(stage.clientWidth/w,stage.clientHeight/h);
-  const pw=format.value==='window'?stage.clientWidth:Math.max(1,Math.round(w*scale));
-  const ph=format.value==='window'?stage.clientHeight:Math.max(1,Math.round(h*scale));
+  const pw=fillStage?stage.clientWidth:Math.max(1,Math.round(w*scale));
+  const ph=fillStage?stage.clientHeight:Math.max(1,Math.round(h*scale));
   if(!pw||!ph)return;
   view.style.width=pw+'px';view.style.height=ph+'px';
   renderer.setSize(pw,ph,false);projection(pw,ph);lastShadow=-Infinity;pose();
@@ -97,7 +126,7 @@ if(renderer){
   const saved={t,playing,position:camera.position.clone(),target:controls.target.clone(),ratio:renderer.getPixelRatio()};
   const player=document.querySelector('.player');
   job=new AbortController();
-  setPlaying(false);controls.enabled=false;player.inert=true;
+  setPlaying(false);controls.enabled=false;player.inert=true;fullscreen.disabled=true;
   options.disabled=true;get('encode').disabled=true;get('cancel').hidden=false;
   result.textContent='正在准备视频编码…';download.hidden=true;
   let percent=-1;
@@ -121,7 +150,7 @@ if(renderer){
   }catch(e){
    result.textContent=job.signal.aborted?'已取消导出。':'导出失败。'+e.message;
   }finally{
-   job=null;options.disabled=false;get('cancel').hidden=true;player.inert=false;controls.enabled=true;
+   job=null;options.disabled=false;get('cancel').hidden=true;player.inert=false;controls.enabled=true;fullscreen.disabled=false;
    camera.position.copy(saved.position);controls.target.copy(saved.target);
    t=saved.t;renderer.setPixelRatio(saved.ratio);setPlaying(saved.playing);resize();
   }
